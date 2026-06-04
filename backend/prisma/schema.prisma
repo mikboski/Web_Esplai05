@@ -1,0 +1,430 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum UserStatus {
+  INVITED
+  ACTIVE
+  DISABLED
+}
+
+enum GroupKey {
+  MINIS
+  PETITS
+  MITJANS
+  GRANS
+}
+
+enum ActivityType {
+  SATURDAY_COURSE
+  EXCURSION
+  WEEKEND_CAMP
+  SUMMER_CAMP
+  PASTORETS
+  EXTRA
+}
+
+enum RegistrationStatus {
+  DRAFT
+  SUBMITTED
+  CONFIRMED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SCHEDULED
+  PAID
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum FormFieldType {
+  TEXT
+  TEXTAREA
+  EMAIL
+  PHONE
+  NUMBER
+  DATE
+  BOOLEAN
+  SELECT
+  MULTISELECT
+  FILE
+}
+
+enum GalleryVisibility {
+  PUBLIC
+  FAMILIES
+  ADMINS
+}
+
+model User {
+  id         String     @id @default(cuid())
+  email      String     @unique
+  name       String?
+  googleSub  String?    @unique
+  role       UserRole   @default(USER)
+  status     UserStatus @default(INVITED)
+  familyId   String?
+  invitedById String?
+  lastLoginAt DateTime?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  family       Family? @relation(fields: [familyId], references: [id])
+  invitedBy    User?   @relation("AdminInvitations", fields: [invitedById], references: [id])
+  invitedUsers User[]  @relation("AdminInvitations")
+
+  @@index([role])
+  @@index([familyId])
+}
+
+model AcademicYear {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  startsAt  DateTime
+  endsAt    DateTime
+  isActive  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  groups     CourseGroup[]
+  activities Activity[]
+  albums     GalleryAlbum[]
+}
+
+model CourseGroup {
+  id             String   @id @default(cuid())
+  academicYearId String
+  key            GroupKey
+  name           String
+  minBirthYear   Int?
+  maxBirthYear   Int?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  academicYear AcademicYear       @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  children     ChildGroupMember[]
+  monitors     MonitorAssignment[]
+
+  @@unique([academicYearId, key])
+  @@index([academicYearId])
+}
+
+model Family {
+  id              String   @id @default(cuid())
+  displayName     String
+  bankAccountIban String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  users         User[]
+  guardians     Guardian[]
+  children      Child[]
+  registrations Registration[]
+  payments      Payment[]
+}
+
+model Guardian {
+  id        String   @id @default(cuid())
+  familyId  String
+  firstName String
+  lastName  String
+  email     String?
+  phone     String?
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  family Family @relation(fields: [familyId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+}
+
+model Child {
+  id        String   @id @default(cuid())
+  familyId  String
+  firstName String
+  lastName  String
+  birthDate DateTime?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  family        Family             @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  groupMembers  ChildGroupMember[]
+  registrations Registration[]
+
+  @@index([familyId])
+}
+
+model ChildGroupMember {
+  id        String   @id @default(cuid())
+  childId   String
+  groupId   String
+  createdAt DateTime @default(now())
+
+  child Child       @relation(fields: [childId], references: [id], onDelete: Cascade)
+  group CourseGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([childId, groupId])
+  @@index([groupId])
+}
+
+model Monitor {
+  id          String   @id @default(cuid())
+  firstName   String
+  lastName    String
+  displayName String?
+  specialRole String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assignments MonitorAssignment[]
+}
+
+model MonitorAssignment {
+  id        String   @id @default(cuid())
+  monitorId String
+  groupId   String
+  role      String?
+  createdAt DateTime @default(now())
+
+  monitor Monitor     @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  group   CourseGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([monitorId, groupId])
+  @@index([groupId])
+}
+
+model WebsiteSection {
+  id                 String     @id @default(cuid())
+  key                String     @unique
+  title              String
+  slug               String     @unique
+  isVisible          Boolean    @default(true)
+  sortOrder          Int        @default(0)
+  summary            String?
+  content            String?
+  registrationFormId String?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  registrationForm RegistrationForm? @relation(fields: [registrationFormId], references: [id])
+  documents        SectionDocument[]
+  faqs             FaqItem[]
+}
+
+model SectionDocument {
+  id        String   @id @default(cuid())
+  sectionId String
+  title     String
+  fileUrl   String
+  fileName  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  section WebsiteSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId])
+}
+
+model FaqItem {
+  id        String   @id @default(cuid())
+  sectionId String?
+  question  String
+  answer    String
+  isVisible Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  section WebsiteSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+
+  @@index([sectionId])
+}
+
+model Activity {
+  id                 String       @id @default(cuid())
+  academicYearId     String
+  type               ActivityType
+  title              String
+  slug               String       @unique
+  description        String?
+  startsAt           DateTime?
+  endsAt             DateTime?
+  isPublished        Boolean      @default(false)
+  registrationOpen   Boolean      @default(false)
+  registrationFormId String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  academicYear     AcademicYear       @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  registrationForm RegistrationForm?   @relation(fields: [registrationFormId], references: [id])
+  registrations    Registration[]
+  documents        ActivityDocument[]
+  albums           GalleryAlbum[]
+
+  @@index([academicYearId])
+  @@index([type])
+}
+
+model ActivityDocument {
+  id         String   @id @default(cuid())
+  activityId String
+  title      String
+  fileUrl    String
+  fileName   String?
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId])
+}
+
+model RegistrationForm {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  version     Int      @default(1)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  fields        FormField[]
+  activities    Activity[]
+  sections      WebsiteSection[]
+  registrations Registration[]
+}
+
+model FormField {
+  id          String        @id @default(cuid())
+  formId      String
+  key         String
+  label       String
+  type        FormFieldType
+  helpText    String?
+  placeholder String?
+  isRequired  Boolean       @default(false)
+  sortOrder   Int           @default(0)
+  options     String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  form    RegistrationForm          @relation(fields: [formId], references: [id], onDelete: Cascade)
+  answers RegistrationFieldAnswer[]
+
+  @@unique([formId, key])
+  @@index([formId])
+}
+
+model Registration {
+  id         String             @id @default(cuid())
+  activityId String
+  familyId   String
+  childId    String
+  formId     String?
+  status     RegistrationStatus @default(SUBMITTED)
+  submittedAt DateTime          @default(now())
+  notes      String?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  activity Activity                   @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  family   Family                     @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  child    Child                      @relation(fields: [childId], references: [id], onDelete: Cascade)
+  form     RegistrationForm?          @relation(fields: [formId], references: [id])
+  answers  RegistrationFieldAnswer[]
+  payments Payment[]
+
+  @@unique([activityId, childId])
+  @@index([familyId])
+  @@index([childId])
+}
+
+model RegistrationFieldAnswer {
+  id             String   @id @default(cuid())
+  registrationId String
+  fieldId        String
+  value          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  registration Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  field        FormField    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  @@unique([registrationId, fieldId])
+  @@index([fieldId])
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  familyId       String
+  registrationId String?
+  amountCents    Int
+  currency       String        @default("EUR")
+  status         PaymentStatus @default(PENDING)
+  dueDate        DateTime?
+  paidAt         DateTime?
+  notes          String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  family       Family        @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  registration Registration? @relation(fields: [registrationId], references: [id], onDelete: SetNull)
+
+  @@index([familyId])
+  @@index([registrationId])
+}
+
+model GalleryAlbum {
+  id             String            @id @default(cuid())
+  academicYearId String
+  activityId     String?
+  title          String
+  description    String?
+  visibility     GalleryVisibility @default(FAMILIES)
+  isPublished    Boolean           @default(false)
+  sortOrder      Int               @default(0)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  academicYear AcademicYear  @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  activity     Activity?     @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  photos       GalleryPhoto[]
+
+  @@index([academicYearId])
+  @@index([activityId])
+}
+
+model GalleryPhoto {
+  id        String   @id @default(cuid())
+  albumId   String
+  title     String?
+  fileUrl   String
+  fileName  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  album GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
+
+  @@index([albumId])
+}

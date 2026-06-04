@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --orange: #f97316;
+  --orange-light: #fed7aa;
+  --orange-dark: #c2410c;
+  --blue: #1e3a8a;
+  --blue-mid: #2563eb;
+  --blue-light: #dbeafe;
+  --white: #ffffff;
+  --soft: #f0f6ff;
+  --mid: #374151;
+  --muted: #6b7280;
+  --dark: #111827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--white);
+  color: var(--dark);
+  font-family: "Nunito", sans-serif;
+}
+
+.font-display {
+  font-family: "Baloo 2", cursive;
+}
+
+.section-pad {
+  padding: 96px 32px;
+}
+
+.container-page {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.pill {
+  border-radius: 999px;
+}
+
+.reveal {
+  animation: reveal 0.75s ease both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}

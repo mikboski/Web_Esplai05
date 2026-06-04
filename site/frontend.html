@@ -1,0 +1,904 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Pàgina web de l'Esplai 05 de la Parròquia del Sant Esperit de Terrassa">
+      
+      
+        <meta name="author" content="Parròquia del Sant Esperit de Terrassa">
+      
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="backend.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Frontend - Esplai 05</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="assets/external/unpkg.com/iframe-worker/shim.js"></script>
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="assets/external/fonts.googleapis.com/css.49ea35f2.css">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frontend" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="index.html" title="Esplai 05" class="md-header__button md-logo" aria-label="Esplai 05" data-md-component="logo">
+      
+  <img src="assets/logo esplai-01.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Esplai 05
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Frontend
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartir" aria-label="Compartir" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Esplai 05" class="md-nav__button md-logo" aria-label="Esplai 05" data-md-component="logo">
+      
+  <img src="assets/logo esplai-01.png" alt="logo">
+
+    </a>
+    Esplai 05
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="frontend.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura actual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fitxers-principals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitxers principals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fitxers principals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appappvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        app/app.vue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apppagesindexvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        app/pages/index.vue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appassetscssmaincss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        app/assets/css/main.css
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nuxtconfigts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nuxt.config.ts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packagejson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        package.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcionalitat-implementada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionalitat implementada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funcionalitat implementada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#web-publica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web pública
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carret-i-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Carret i checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitacions-actuals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitacions actuals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propers-passos-recomanats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propers passos recomanats
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="backend.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="database.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base de dades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deployment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desplegament
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura actual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fitxers-principals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitxers principals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fitxers principals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appappvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        app/app.vue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apppagesindexvue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        app/pages/index.vue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appassetscssmaincss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        app/assets/css/main.css
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nuxtconfigts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nuxt.config.ts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packagejson" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        package.json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#funcionalitat-implementada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionalitat implementada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Funcionalitat implementada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#web-publica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web pública
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carret-i-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Carret i checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitacions-actuals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitacions actuals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#propers-passos-recomanats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propers passos recomanats
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">&para;</a></h1>
+<p>El frontend és una aplicació Nuxt 4 amb Vue 3, TypeScript i Tailwind CSS. La seva responsabilitat actual és oferir l'experiència pública de la web de l'Esplai 05.</p>
+<h2 id="estructura-actual">Estructura actual<a class="headerlink" href="#estructura-actual" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>frontend/
+  app/
+    assets/
+      css/
+        main.css
+    pages/
+      index.vue
+    app.vue
+  public/
+    favicon.ico
+  nuxt.config.ts
+  package.json
+  tailwind.config.ts
+</code></pre></div>
+<h2 id="fitxers-principals">Fitxers principals<a class="headerlink" href="#fitxers-principals" title="Permanent link">&para;</a></h2>
+<h3 id="appappvue"><code>app/app.vue</code><a class="headerlink" href="#appappvue" title="Permanent link">&para;</a></h3>
+<p>Punt d'entrada visual de Nuxt.</p>
+<p>Actualment només renderitza la pàgina activa:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">template</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">NuxtPage</span> <span class="p">/&gt;</span>
+<span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="apppagesindexvue"><code>app/pages/index.vue</code><a class="headerlink" href="#apppagesindexvue" title="Permanent link">&para;</a></h3>
+<p>Conté la primera versió de la web pública.</p>
+<p>Inclou:</p>
+<ul>
+<li>barra de navegació fixa;</li>
+<li>hero principal de l'Esplai 05;</li>
+<li>secció "Qui som";</li>
+<li>secció d'activitats;</li>
+<li>secció de colònies;</li>
+<li>crida a inscripcions;</li>
+<li>galeria visual;</li>
+<li>bloc de contacte;</li>
+<li>footer;</li>
+<li>carret flotant;</li>
+<li>modal de checkout amb formulari simulat.</li>
+</ul>
+<p>La pàgina fa servir estat reactiu de Vue per:</p>
+<ul>
+<li>obrir i tancar el menú mòbil;</li>
+<li>afegir productes al carret;</li>
+<li>calcular subtotal, total i quantitat d'elements;</li>
+<li>obrir i tancar el checkout;</li>
+<li>buidar el carret en simular l'enviament.</li>
+</ul>
+<h3 id="appassetscssmaincss"><code>app/assets/css/main.css</code><a class="headerlink" href="#appassetscssmaincss" title="Permanent link">&para;</a></h3>
+<p>Carrega Tailwind i defineix estils globals base:</p>
+<ul>
+<li>variables CSS de color;</li>
+<li>tipografia global;</li>
+<li>classes auxiliars com <code>font-display</code>, <code>section-pad</code>, <code>container-page</code> i <code>pill</code>;</li>
+<li>animacions senzilles d'entrada i flotació.</li>
+</ul>
+<h3 id="nuxtconfigts"><code>nuxt.config.ts</code><a class="headerlink" href="#nuxtconfigts" title="Permanent link">&para;</a></h3>
+<p>Configura:</p>
+<ul>
+<li>idioma HTML <code>ca</code>;</li>
+<li>títol i descripció;</li>
+<li>fonts de Google Fonts;</li>
+<li>mòdul de Tailwind CSS;</li>
+<li>full d'estils global <code>~/assets/css/main.css</code>.</li>
+</ul>
+<h3 id="packagejson"><code>package.json</code><a class="headerlink" href="#packagejson" title="Permanent link">&para;</a></h3>
+<p>Scripts disponibles:</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>run<span class="w"> </span>dev
+npm<span class="w"> </span>run<span class="w"> </span>build
+npm<span class="w"> </span>run<span class="w"> </span>generate
+npm<span class="w"> </span>run<span class="w"> </span>preview
+npm<span class="w"> </span>run<span class="w"> </span>typecheck
+</code></pre></div>
+<h2 id="funcionalitat-implementada">Funcionalitat implementada<a class="headerlink" href="#funcionalitat-implementada" title="Permanent link">&para;</a></h2>
+<h3 id="web-publica">Web pública<a class="headerlink" href="#web-publica" title="Permanent link">&para;</a></h3>
+<p>La primera versió s'inspira en l'HTML prototip i en la web actual de l'Esplai 05. Busca un to visual alegre, familiar i juvenil, amb colors blau i taronja, tipografies arrodonides i seccions grans.</p>
+<p>Seccions implementades:</p>
+<ul>
+<li><code>#hero</code>: benvinguda i dades ràpides d'horari/lloc.</li>
+<li><code>#qui-som</code>: explicació de l'esplai i valors.</li>
+<li><code>#activitats</code>: targetes d'activitats.</li>
+<li><code>#colonies</code>: targetes de productes/inscripció.</li>
+<li><code>#inscripcions</code>: crida principal a obrir el formulari.</li>
+<li><code>#galeria</code>: mosaic visual.</li>
+<li><code>#contacte</code>: dades de contacte i formulari visual.</li>
+</ul>
+<h3 id="carret-i-checkout">Carret i checkout<a class="headerlink" href="#carret-i-checkout" title="Permanent link">&para;</a></h3>
+<p>El carret és només frontend. Encara no envia dades al backend.</p>
+<p>Permet:</p>
+<ul>
+<li>afegir opcions de colònies;</li>
+<li>mostrar un comptador flotant;</li>
+<li>calcular subtotal i impostos;</li>
+<li>obrir un modal tipus checkout;</li>
+<li>emplenar camps de família;</li>
+<li>simular la continuïtat cap al pagament.</li>
+</ul>
+<h2 id="limitacions-actuals">Limitacions actuals<a class="headerlink" href="#limitacions-actuals" title="Permanent link">&para;</a></h2>
+<ul>
+<li>No hi ha persistència de dades.</li>
+<li>El formulari no envia informació a una API.</li>
+<li>No hi ha validació real de camps.</li>
+<li>No hi ha autenticació.</li>
+<li>No hi ha àrea privada per a famílies o administradors.</li>
+<li>El pagament és simulat.</li>
+</ul>
+<h2 id="propers-passos-recomanats">Propers passos recomanats<a class="headerlink" href="#propers-passos-recomanats" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Extreure components des de <code>index.vue</code> quan la pàgina creixi.</li>
+<li>Crear components reutilitzables per a botons, formularis i targetes.</li>
+<li>Crear un composable <code>useApi</code> quan existeixi el backend.</li>
+<li>Connectar el formulari d'inscripció amb l'API.</li>
+<li>Separar la web pública i el futur panell de gestió.</li>
+<li>Afegir validació visual i estats de càrrega/error.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.section", "content.code.copy", "content.action.edit", "navigation.top", "search.suggest", "search.highlight", "search.share"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="assets/external/unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

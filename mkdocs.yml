@@ -1,0 +1,48 @@
+site_name: Esplai 05
+site_description: Pàgina web de l'Esplai 05 de la Parròquia del Sant Esperit de Terrassa
+site_author: Parròquia del Sant Esperit de Terrassa
+
+use_directory_urls: false
+
+theme:
+  name: material
+  language: es
+  palette:
+    primary: white
+    accent: blue
+  favicon: assets/favicon.png
+  logo: assets/logo esplai-01.png
+  features:
+    - navigation.section
+    - content.code.copy
+    - content.action.edit
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - search.share
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - footnotes
+  - tables
+  - def_list
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.details
+
+plugins:
+  - search:
+      lang:
+        - es
+      separator: '[\s\-]+'
+  - offline
+  - privacy
+
+nav:
+  - Inici: index.md
+  - Frontend: frontend.md
+  - Backend: backend.md
+  - Base de dades: database.md
+  - Desplegament: deployment.md

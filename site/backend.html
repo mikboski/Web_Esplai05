@@ -1,0 +1,966 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Pàgina web de l'Esplai 05 de la Parròquia del Sant Esperit de Terrassa">
+      
+      
+        <meta name="author" content="Parròquia del Sant Esperit de Terrassa">
+      
+      
+      
+        <link rel="prev" href="frontend.html">
+      
+      
+        <link rel="next" href="database.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Backend - Esplai 05</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="assets/external/unpkg.com/iframe-worker/shim.js"></script>
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="assets/external/fonts.googleapis.com/css.49ea35f2.css">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#backend" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="index.html" title="Esplai 05" class="md-header__button md-logo" aria-label="Esplai 05" data-md-component="logo">
+      
+  <img src="assets/logo esplai-01.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Esplai 05
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Backend
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartir" aria-label="Compartir" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Esplai 05" class="md-nav__button md-logo" aria-label="Esplai 05" data-md-component="logo">
+      
+  <img src="assets/logo esplai-01.png" alt="logo">
+
+    </a>
+    Esplai 05
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inici
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="frontend.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="backend.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backend
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#estat-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estat actual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objectiu-del-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectiu del backend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stack-previst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack previst
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-recomanada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura recomanada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#patro-de-modul" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patró de mòdul
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moduls-inicials-proposats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mòduls inicials proposats
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mòduls inicials proposats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#families" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        families
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#children" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        children
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        registrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contracte-derrors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contracte d'errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validacio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validació
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandes-previstes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandes previstes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="database.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base de dades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deployment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desplegament
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#estat-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estat actual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#objectiu-del-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectiu del backend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stack-previst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stack previst
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estructura-recomanada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura recomanada
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#patro-de-modul" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Patró de mòdul
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moduls-inicials-proposats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mòduls inicials proposats
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mòduls inicials proposats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#families" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        families
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#children" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        children
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        registrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contracte-derrors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contracte d'errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validacio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validació
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandes-previstes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandes previstes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h1>
+<p>El backend serà una API TypeScript amb Fastify. La seva responsabilitat serà centralitzar regles de negoci, validacions, permisos, integracions i accés a dades.</p>
+<h2 id="estat-actual">Estat actual<a class="headerlink" href="#estat-actual" title="Permanent link">&para;</a></h2>
+<p>Actualment existeix una base tècnica inicial:</p>
+<div class="highlight"><pre><span></span><code>backend/
+  package.json
+  tsconfig.json
+  .env.example
+  prisma/
+    schema.prisma
+  src/
+    modules/
+      health/
+        health.routes.ts
+    shared/
+      errors/
+        app-error.ts
+      http/
+        error-handler.ts
+    app.ts
+    server.ts
+</code></pre></div>
+<p>La API ja té una ruta de comprovació d'estat i un handler global d'errors. Encara no hi ha mòduls de negoci implementats.</p>
+<h2 id="objectiu-del-backend">Objectiu del backend<a class="headerlink" href="#objectiu-del-backend" title="Permanent link">&para;</a></h2>
+<p>El backend ha de donar suport a la futura gestió de:</p>
+<ul>
+<li>famílies;</li>
+<li>responsables legals;</li>
+<li>nens i nenes participants;</li>
+<li>activitats;</li>
+<li>inscripcions;</li>
+<li>autoritzacions;</li>
+<li>observacions mèdiques o necessitats especials;</li>
+<li>estats de pagament;</li>
+<li>usuaris interns i permisos.</li>
+</ul>
+<h2 id="stack-previst">Stack previst<a class="headerlink" href="#stack-previst" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Node.js com a runtime.</li>
+<li>TypeScript com a llenguatge.</li>
+<li>Fastify per a l'API HTTP.</li>
+<li>Zod per a la validació d'entrades.</li>
+<li>Prisma per a l'accés a base de dades.</li>
+<li>PostgreSQL com a base de dades.</li>
+</ul>
+<h2 id="estructura-recomanada">Estructura recomanada<a class="headerlink" href="#estructura-recomanada" title="Permanent link">&para;</a></h2>
+<p>Quan es comencin a implementar mòduls, l'estructura recomanada és:</p>
+<div class="highlight"><pre><span></span><code>backend/
+  prisma/
+    schema.prisma
+    migrations/
+  src/
+    modules/
+      families/
+        families.routes.ts
+        families.schemas.ts
+        families.service.ts
+      children/
+        children.routes.ts
+        children.schemas.ts
+        children.service.ts
+      activities/
+        activities.routes.ts
+        activities.schemas.ts
+        activities.service.ts
+      registrations/
+        registrations.routes.ts
+        registrations.schemas.ts
+        registrations.service.ts
+    shared/
+      errors/
+      http/
+      prisma.ts
+      utils/
+    app.ts
+    server.ts
+  test/
+</code></pre></div>
+<h2 id="patro-de-modul">Patró de mòdul<a class="headerlink" href="#patro-de-modul" title="Permanent link">&para;</a></h2>
+<p>Cada mòdul hauria de començar amb tres peces:</p>
+<ul>
+<li><code>*.routes.ts</code>: endpoints HTTP, parseig d'entrada i resposta.</li>
+<li><code>*.schemas.ts</code>: esquemes Zod i tipus derivats.</li>
+<li><code>*.service.ts</code>: regles de negoci i accés a dades.</li>
+</ul>
+<p>Les rutes no han de contenir lògica de negoci extensa. Les regles han de viure als serveis.</p>
+<h2 id="moduls-inicials-proposats">Mòduls inicials proposats<a class="headerlink" href="#moduls-inicials-proposats" title="Permanent link">&para;</a></h2>
+<h3 id="families"><code>families</code><a class="headerlink" href="#families" title="Permanent link">&para;</a></h3>
+<p>Gestiona la unitat familiar i les dades de contacte principals.</p>
+<h3 id="children"><code>children</code><a class="headerlink" href="#children" title="Permanent link">&para;</a></h3>
+<p>Gestiona els participants associats a una família.</p>
+<h3 id="activities"><code>activities</code><a class="headerlink" href="#activities" title="Permanent link">&para;</a></h3>
+<p>Gestiona activitats, cursos, colònies o esdeveniments inscribibles.</p>
+<h3 id="registrations"><code>registrations</code><a class="headerlink" href="#registrations" title="Permanent link">&para;</a></h3>
+<p>Gestiona el procés d'inscripció d'un participant a una activitat.</p>
+<h3 id="auth"><code>auth</code><a class="headerlink" href="#auth" title="Permanent link">&para;</a></h3>
+<p>Gestionarà inici de sessió, usuaris interns i permisos quan sigui necessari.</p>
+<h2 id="contracte-derrors">Contracte d'errors<a class="headerlink" href="#contracte-derrors" title="Permanent link">&para;</a></h2>
+<p>Format recomanat:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;NOT_FOUND&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resource not found&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Errors de domini previstos:</p>
+<ul>
+<li><code>AppError</code>;</li>
+<li><code>NotFoundError</code>;</li>
+<li><code>ConflictError</code>;</li>
+<li><code>BadRequestError</code>;</li>
+<li><code>UnauthorizedError</code>;</li>
+<li><code>ForbiddenError</code>.</li>
+</ul>
+<h2 id="validacio">Validació<a class="headerlink" href="#validacio" title="Permanent link">&para;</a></h2>
+<p>Tota entrada externa s'ha de validar amb Zod abans d'arribar al servei:</p>
+<ul>
+<li><code>params</code>;</li>
+<li><code>querystring</code>;</li>
+<li><code>body</code>.</li>
+</ul>
+<p>Els tipus TypeScript s'han de derivar dels schemas per evitar duplicar contractes.</p>
+<h2 id="comandes-previstes">Comandes previstes<a class="headerlink" href="#comandes-previstes" title="Permanent link">&para;</a></h2>
+<p>Quan el backend tingui <code>package.json</code>, les comandes esperades seran:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>backend
+npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>dev
+npm<span class="w"> </span>run<span class="w"> </span>typecheck
+npm<span class="w"> </span>run<span class="w"> </span>lint
+</code></pre></div>
+<p>La ruta de salut és:</p>
+<div class="highlight"><pre><span></span><code>GET /api/health
+</code></pre></div>
+<p>Resposta esperada:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ok&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;service&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;esplai-05-backend&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Prisma:</p>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>prisma<span class="w"> </span>format
+npx<span class="w"> </span>prisma<span class="w"> </span>validate
+npx<span class="w"> </span>prisma<span class="w"> </span>migrate<span class="w"> </span>dev<span class="w"> </span>--name<span class="w"> </span>init
+npx<span class="w"> </span>prisma<span class="w"> </span>generate
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.section", "content.code.copy", "content.action.edit", "navigation.top", "search.suggest", "search.highlight", "search.share"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="assets/external/unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>
