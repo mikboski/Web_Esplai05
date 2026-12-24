@@ -36,29 +36,20 @@ Actualment només renderitza la pàgina activa:
 
 ### `app/pages/index.vue`
 
-Conté la primera versió de la web pública.
+Conté la portada pública principal.
 
 Inclou:
 
-- barra de navegació fixa;
 - hero principal de l'Esplai 05;
-- secció "Qui som";
-- secció d'activitats;
-- secció de colònies;
-- crida a inscripcions;
-- galeria visual;
-- bloc de contacte;
-- footer;
-- carret flotant;
-- modal de checkout amb formulari simulat.
+- targetes resum d'activitats;
+- enllaços cap a pàgines públiques internes.
 
-La pàgina fa servir estat reactiu de Vue per:
+La web pública consumeix dades públiques del backend:
 
-- obrir i tancar el menú mòbil;
-- afegir productes al carret;
-- calcular subtotal, total i quantitat d'elements;
-- obrir i tancar el checkout;
-- buidar el carret en simular l'enviament.
+- `GET /api/sections/public`;
+- `GET /api/activities/public`.
+
+Si el backend no respon o encara no hi ha dades publicades, mostra contingut base perquè la web no quedi buida.
 
 ### `app/assets/css/main.css`
 
@@ -107,36 +98,82 @@ Seccions implementades:
 - `#galeria`: mosaic visual.
 - `#contacte`: dades de contacte i formulari visual.
 
-### Carret i checkout
+### Contingut públic connectat
 
-El carret és només frontend. Encara no envia dades al backend.
+Les seccions visibles del backend controlen quins blocs apareixen a la home. Actualment s'utilitzen les claus:
 
-Permet:
+- `home`;
+- `about`;
+- `saturdays`;
+- `weekend-camp`;
+- `summer-camp`;
+- `pastorets`;
+- `gallery`;
+- `faq`.
 
-- afegir opcions de colònies;
-- mostrar un comptador flotant;
-- calcular subtotal i impostos;
-- obrir un modal tipus checkout;
-- emplenar camps de família;
-- simular la continuïtat cap al pagament.
+Les activitats publicades alimenten les targetes de la secció d'activitats. Si no hi ha activitats publicades, es mostren targetes base.
+
+### Rutes públiques
+
+La web pública està separada en pàgines:
+
+- `/`: portada;
+- `/qui-som`;
+- `/dissabtes`;
+- `/activitats`;
+- `/colonies-cap-de-setmana`;
+- `/colonies`;
+- `/pastorets`;
+- `/galeria`;
+- `/faq`;
+- `/inscripcions`;
+- `/inscripcions/[slug]`.
+
+`layouts/default.vue` defineix la navegació i el footer compartits. La navegació només mostra seccions visibles segons `GET /api/sections/public`.
+
+`composables/usePublicContent.ts` centralitza la lectura de seccions i activitats públiques, i exposa helpers per títols, continguts, visibilitat i targetes d'activitat.
+
+Quan una activitat publicada té `registrationOpen = true` i `registrationFormId`, les targetes públiques apunten directament a `/inscripcions/[slug]`.
+
+### Inscripcions públiques
+
+`pages/inscripcions/[slug].vue` renderitza el formulari públic associat a una activitat.
+
+Flux:
+
+- busca l'activitat publicada pel `slug`;
+- comprova que les inscripcions estiguin obertes;
+- carrega el formulari amb `GET /api/forms/:id/public`;
+- renderitza els camps dinàmics;
+- recull dades de família, responsable i infant;
+- envia la inscripció amb `POST /api/registrations`;
+- mostra confirmació quan l'enviament acaba correctament.
+
+Tipus de camp suportats inicialment:
+
+- text curt;
+- text llarg;
+- email;
+- telèfon;
+- número;
+- data;
+- selector;
+- sí/no.
 
 ## Limitacions actuals
 
-- No hi ha persistència de dades.
-- El formulari no envia informació a una API.
-- No hi ha validació real de camps.
-- No hi ha autenticació.
-- No hi ha àrea privada per a famílies o administradors.
-- El pagament és simulat.
+- Els formularis públics d'inscripció encara no estan connectats.
+- La galeria encara és visual i no consumeix àlbums reals.
+- La FAQ encara és estàtica.
+- No hi ha àrea privada per a famílies.
 
 ## Propers passos recomanats
 
-1. Extreure components des de `index.vue` quan la pàgina creixi.
-2. Crear components reutilitzables per a botons, formularis i targetes.
-3. Crear un composable `useApi` quan existeixi el backend.
-4. Connectar el formulari d'inscripció amb l'API.
-5. Separar la web pública i el futur panell de gestió.
-6. Afegir validació visual i estats de càrrega/error.
+1. Crear les pàgines públiques de detall per activitat.
+2. Connectar formularis públics d'inscripció amb `POST /api/registrations`.
+3. Connectar FAQ i galeria amb dades reals.
+4. Extreure components des de `index.vue` quan la pàgina creixi.
+5. Afegir validació visual i estats de càrrega/error als formularis públics.
 
 ## Administració
 
@@ -215,4 +252,42 @@ Permet:
 - afegir metadades de documents;
 - eliminar documents.
 
-Les pantalles d'activitats, formularis, famílies, inscripcions i monitors existeixen com a placeholders per preparar la navegació.
+Les pantalles de famílies, inscripcions i monitors existeixen com a placeholders per preparar la navegació.
+
+### Gestió d'activitats
+
+`pages/admin/activitats.vue` connecta amb el mòdul backend `activities`.
+
+Permet:
+
+- llistar activitats;
+- filtrar per tipus;
+- filtrar per publicades/no publicades;
+- filtrar per inscripcions obertes/tancades;
+- crear activitats;
+- editar tipus, títol, slug, dates, descripció, publicació i estat d'inscripció;
+- associar manualment `academicYearId`;
+- associar formularis amb un selector carregat des de `GET /api/forms`;
+- eliminar activitats;
+- afegir metadades de documents;
+- eliminar documents.
+
+De moment `academicYearId` i `registrationFormId` són camps manuals. Quan es connectin els mòduls de cursos i formularis al frontend, aquests camps passaran a ser selectors.
+
+### Gestió de formularis
+
+`pages/admin/formularis.vue` connecta amb el mòdul backend `forms`.
+
+Permet:
+
+- llistar formularis;
+- filtrar per actius/inactius;
+- crear formularis;
+- editar nom, descripció, versió i estat actiu;
+- eliminar formularis;
+- veure els camps d'un formulari;
+- crear camps;
+- editar etiqueta, tipus, ajuda, placeholder, ordre, obligatorietat i opcions;
+- eliminar camps.
+
+La clau interna d'un camp (`key`) només s'edita en la creació. Després queda bloquejada per evitar trencar respostes o inscripcions que ja facin servir aquell camp.

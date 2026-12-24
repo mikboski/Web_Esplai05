@@ -28,12 +28,24 @@ export function useAdminAuth() {
     await navigateTo("/admin/login");
   }
 
+  async function devLogin(email: string) {
+    await api.request<{ ok: boolean }>("/auth/dev-login", {
+      method: "POST",
+      body: {
+        email
+      }
+    });
+    await loadAdmin();
+    await navigateTo("/admin");
+  }
+
   return {
     adminUser: readonly(adminUser),
     authLoaded: readonly(authLoaded),
     isAdmin: computed(() => adminUser.value?.role === "ADMIN"),
     loginUrl,
     loadAdmin,
-    logout
+    logout,
+    devLogin
   };
 }

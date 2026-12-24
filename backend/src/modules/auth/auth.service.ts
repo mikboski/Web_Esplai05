@@ -9,6 +9,7 @@ import {
   UnauthorizedError
 } from "../../shared/errors/index.js";
 import { normalizeEmail } from "../../shared/utils/index.js";
+import type { DevLoginBody } from "./auth.schemas.js";
 
 export type AdminSession = {
   userId: string;
@@ -114,6 +115,53 @@ export async function exchangeGoogleCodeForAdminSession(
   return createAdminJwt({
     userId: updatedUser.id,
     email: updatedUser.email,
+    role: "ADMIN"
+  });
+}
+
+export async function createDevelopmentAdminSession(
+  body: DevLoginBody
+): Promise<string> {
+  if (env.NODE_ENV !== "development") {
+    throw new ForbiddenError("Development login is only available locally");
+  }
+
+  const email = normalizeEmail(body.email);
+  const { prisma } = await import("../../shared/prisma.js");
+  const adminCount = await prisma.user.count({
+    where: {
+      role: "ADMIN"
+    }
+  });
+  const existingUser = await prisma.user.findUnique({
+    where: { email }
+  });
+
+  if (adminCount > 0 && (!existingUser || existingUser.role !== "ADMIN")) {
+    throw new ForbiddenError("This email is not an admin");
+  }
+
+  const user = existingUser
+    ? await prisma.user.update({
+        where: { id: existingUser.id },
+        data: {
+          role: "ADMIN",
+          status: "ACTIVE",
+          lastLoginAt: new Date()
+        }
+      })
+    : await prisma.user.create({
+        data: {
+          email,
+          role: "ADMIN",
+          status: "ACTIVE",
+          lastLoginAt: new Date()
+        }
+      });
+
+  return createAdminJwt({
+    userId: user.id,
+    email: user.email,
     role: "ADMIN"
   });
 }

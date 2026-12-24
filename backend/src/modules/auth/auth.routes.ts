@@ -2,14 +2,15 @@ import type { FastifyPluginAsync } from "fastify";
 
 import { env } from "../../shared/config/env.js";
 import { UnauthorizedError } from "../../shared/errors/index.js";
-import { parseQuery } from "../../shared/http/index.js";
+import { parseBody, parseQuery } from "../../shared/http/index.js";
 import { requireAdmin } from "./require-admin.js";
 import {
+  createDevelopmentAdminSession,
   createGoogleLoginUrl,
   createOauthState,
   exchangeGoogleCodeForAdminSession
 } from "./auth.service.js";
-import { googleCallbackQuerySchema } from "./auth.schemas.js";
+import { devLoginBodySchema, googleCallbackQuerySchema } from "./auth.schemas.js";
 
 const oauthStateCookie = "esplai05_oauth_state";
 
@@ -49,6 +50,21 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         maxAge: 8 * 60 * 60
       })
       .redirect(env.FRONTEND_ADMIN_URL);
+  });
+
+  app.post("/dev-login", async (request, reply) => {
+    const body = parseBody(request, devLoginBodySchema);
+    const sessionJwt = await createDevelopmentAdminSession(body);
+
+    return reply
+      .setCookie(env.AUTH_COOKIE_NAME, sessionJwt, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false,
+        path: "/",
+        maxAge: 8 * 60 * 60
+      })
+      .send({ ok: true });
   });
 
   app.post("/logout", async (_request, reply) => {
