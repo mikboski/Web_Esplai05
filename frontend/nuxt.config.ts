@@ -34,7 +34,7 @@ export default defineNuxtConfig({
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap"
+          href: "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Questrial&display=swap"
         }
       ]
     }
